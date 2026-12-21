@@ -1,0 +1,36 @@
+# Versión ESTÁTICA (demo) para Netlify: reservas y giftcards quedan solo en el navegador.
+# Para reservas reales, publicar la versión completa (Express) en un hosting con Node.
+[build]
+  command = "npm run build:netlify"
+  publish = "client/dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/asistente/estado"
+  to = "/.netlify/functions/asistente"
+  status = 200
+[[redirects]]
+  from = "/api/asistente"
+  to = "/.netlify/functions/asistente"
+  status = 200
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
