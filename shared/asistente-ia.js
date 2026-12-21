@@ -38,7 +38,8 @@ export async function preguntarClaude(messages, { apiKey, model, baseUrl } = {})
   const res = await fetch(`${base}/v1/messages`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: model || 'claude-haiku-5-5', max_tokens: 700, thinking: { type: 'disabled' }, system: SYSTEM_PROMPT + contexto(), messages })
+    body: JSON.stringify({ model: model || 'claude-haiku-5-5', max_tokens: 700, thinking: { type: 'disabled' }, system: SYSTEM_PROMPT + contexto(), messages }),
+    signal: AbortSignal.timeout(25000)
   });
   if (!res.ok) throw new Error(`Anthropic ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const data = await res.json();

@@ -73,6 +73,16 @@ export function createApp({ dataDir = path.join(here, '..', 'data'), clientDist 
   const loginLimiter = limiter(15, 20);
   const chatLimiter = limiter(10, 40);
 
+  // Restricción de origen: si ALLOWED_ORIGINS está configurado, solo se aceptan esos dominios.
+  const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (allowedOrigins.length) {
+    app.use('/api', (req, res, next) => {
+      const origin = req.get('Origin');
+      if (origin && !allowedOrigins.includes(origin)) return res.status(403).json({ error: 'Origen no permitido' });
+      next();
+    });
+  }
+
   // Anti-CSRF: todo lo que no sea GET debe traer X-Requested-With: fetch (los formularios de otros sitios no pueden ponerlo).
   app.use('/api', (req, res, next) => {
     if (req.method === 'GET' || req.method === 'HEAD') return next();

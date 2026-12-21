@@ -12,7 +12,7 @@ export function createInstagram(store) {
     const m = meta();
     if (!m.igToken || Date.now() - (m.igTokenAt || 0) < REFRESH_MS) return;
     try {
-      const r = await fetch(`${GRAPH}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(m.igToken)}`);
+      const r = await fetch(`${GRAPH}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(m.igToken)}`, { signal: AbortSignal.timeout(8000) });
       if (r.ok) {
         const d = await r.json();
         if (d.access_token) {
@@ -39,7 +39,7 @@ export function createInstagram(store) {
       if (Date.now() - cache.at < CACHE_MS) return { connected: true, posts: cache.posts };
       await refreshIfNeeded();
       try {
-        const r = await fetch(`${GRAPH}/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink&limit=12&access_token=${encodeURIComponent(meta().igToken)}`);
+        const r = await fetch(`${GRAPH}/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink&limit=12&access_token=${encodeURIComponent(meta().igToken)}`, { signal: AbortSignal.timeout(8000) });
         if (!r.ok) throw new Error(String(r.status));
         const d = await r.json();
         const posts = (d.data || [])
