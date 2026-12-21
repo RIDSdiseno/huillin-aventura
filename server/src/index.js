@@ -11,7 +11,7 @@ const { createApp } = await import('./app.js');
 const { app } = createApp();
 
 const PORT = Number(process.env.PORT || 3001);
-const HOST = process.env.LAN === '1' ? '0.0.0.0' : process.env.HOST || '127.0.0.1';
+const HOST = (process.env.LAN === '1' || process.env.TRUST_PROXY === '1') ? '0.0.0.0' : process.env.HOST || '127.0.0.1';
 
 app.listen(PORT, HOST, () => {
   console.log(`Parque Huillín Aventura → http://localhost:${PORT}`);
