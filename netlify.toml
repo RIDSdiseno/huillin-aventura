@@ -1,21 +1,17 @@
 # Versión ESTÁTICA (demo) para Netlify: reservas y giftcards quedan solo en el navegador.
 # Para reservas reales, publicar la versión completa (Express) en un hosting con Node.
 [build]
-  command = "npm run build:netlify"
+  command = "npm install --include=dev && npm run build -w client"
   publish = "client/dist"
 
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
+# Proxy a Railway: todas las rutas /api/* van al backend Express en Railway.
+# El navegador no sabe que hay dos dominios: todo parece mismo origen.
+[[redirects]]
+  from = "/api/*"
+  to = "https://aventura-huillin.up.railway.app/api/:splat"
+  status = 200
+  force = true
 
-[[redirects]]
-  from = "/api/asistente/estado"
-  to = "/.netlify/functions/asistente"
-  status = 200
-[[redirects]]
-  from = "/api/asistente"
-  to = "/.netlify/functions/asistente"
-  status = 200
 [[redirects]]
   from = "/*"
   to = "/index.html"
