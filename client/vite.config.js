@@ -14,5 +14,5 @@ export default defineConfig({
     fs: { allow: ['..'] },
     proxy: { '/api': 'http://127.0.0.1:3001' }
   },
-  build: { outDir: 'dist', sourcemap: true, assetsInlineLimit: 0 }
+  build: { outDir: 'dist', sourcemap: false, assetsInlineLimit: 0, modulePreload: { polyfill: false } }
 });

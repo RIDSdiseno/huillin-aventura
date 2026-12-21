@@ -4,7 +4,6 @@
 import { SEASONS, EXTRAS, GIFT_PACKS, GIFT_DESIGNS, GIFT_MIN, GIFT_MAX, GIFT_VALID_MONTHS, DAILY_CAPACITY, TINAJAS_PER_DAY, MAX_PEOPLE_PER_BOOKING, isOpenDay, quote } from '@shared/catalog.js';
 
 const KEY = 'huillin-demo-db';
-// Clave del panel /admin SOLO de la demo. Queda visible en el código publicado: no usar para nada real.
 const DEMO_ADMIN_PASSWORD = import.meta.env.VITE_DEMO_ADMIN_PASSWORD || 'huillin-demo-2026';
 
 let db = null;
