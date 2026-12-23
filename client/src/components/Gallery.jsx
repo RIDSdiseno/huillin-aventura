@@ -58,9 +58,6 @@ export default function Gallery() {
         <div className="gal-bar" aria-hidden="true">
           <i className={paused ? 'paused' : ''} key={cur + (paused ? 'p' : '')} />
         </div>
-        <span className="gal-count">
-          {cur + 1} / {n}
-        </span>
       </div>
       <div className="gal-strip" aria-label="Miniaturas">
         <div className="gal-strip-track">
@@ -82,9 +79,6 @@ export default function Gallery() {
       {zoom >= 0 && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" onClick={() => setZoom(-1)}>
           <img src={GALERIA[zoom].src} alt={GALERIA[zoom].alt} onClick={(e) => e.stopPropagation()} />
-          <p className="lb-cap">
-            {zoom + 1} / {n}
-          </p>
           <button type="button" className="lb-btn lb-close" aria-label="Cerrar" onClick={() => setZoom(-1)}>×</button>
           <button type="button" className="lb-btn lb-prev" aria-label="Foto anterior" onClick={(e) => { e.stopPropagation(); setZoom((zoom - 1 + n) % n); }}>‹</button>
           <button type="button" className="lb-btn lb-next" aria-label="Foto siguiente" onClick={(e) => { e.stopPropagation(); setZoom((zoom + 1) % n); }}>›</button>

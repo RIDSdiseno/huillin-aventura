@@ -3648,7 +3648,6 @@ td input {
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: scale(1.06);
 }
 .gal-slide img.kb-a {
   animation: kb-a 7s ease-out forwards;
