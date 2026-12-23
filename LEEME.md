@@ -1,6 +1,6 @@
 # Parque Huillín Aventura · Sitio web (React + Node/Express)
 
-Sitio de **huillin-aventura.netlify.app** con todo su código fuente. Fue reconstruido el 21-12-2026 a partir del deploy publicado en Netlify el 5-12-2026 (`6b13e9a59ac7ed327ce343d4`), porque el código original (`huillin-aventura.zip`) no estaba en ningún lado.
+Sitio de **huillin-aventura1.netlify.app** con todo su código fuente. Fue reconstruido el 21-12-2026 a partir del deploy publicado en Netlify el 5-12-2026 (`6b13e9a59ac7ed327ce343d4`), porque el código original (`huillin-aventura.zip`) no estaba en ningún lado.
 Hecho por **RIDS** · https://rids.cl
 
 ## Cómo iniciarlo
@@ -53,7 +53,7 @@ netlify/     función del asistente para la versión estática
 | Panel /admin | Clave real (scrypt), sesión segura | Clave de demo `huillin-demo-2026`, visible en el código |
 | Uso | **Producción** | Mostrar la propuesta |
 
-Hoy huillin-aventura.netlify.app tiene la **versión estática**. Para recibir reservas reales hay que publicar la versión completa en un hosting con Node (Render, Railway, un VPS, etc.) con HTTPS (`HTTPS=1`).
+Hoy huillin-aventura1.netlify.app tiene la **versión completa** conectada al backend en Railway. Para recibir reservas reales se requiere configurar las variables de entorno en Railway (ver más abajo).
 
 ## Seguridad y Ley 21.719 (preparado para, no "cumple")
 
@@ -64,6 +64,22 @@ Hoy huillin-aventura.netlify.app tiene la **versión estática**. Para recibir r
 - Consentimiento sin marcar y guardado con fecha, versión de la política e IP con hash. Marketing como casilla aparte.
 - Retención: las solicitudes se borran a los 12 meses y las reservas se anonimizan 12 meses después de la visita.
 - `/privacidad` es un **borrador**: debe revisarlo un abogado.
+
+## Variables de entorno en Railway
+
+| Variable | Valor |
+|---|---|
+| `TRUST_PROXY` | `1` |
+| `HTTPS` | `1` |
+| `ADMIN_PASSWORD` | clave fuerte |
+| `DATA_KEY` | 64 caracteres hex aleatorios |
+| `ALLOWED_ORIGINS` | `https://huillin-aventura1.netlify.app` |
+| `DATA_DIR` | `/app/data` |
+| `SMTP_HOST` / `SMTP_USER` / `SMTP_PASS` | datos del correo |
+| `MAIL_FROM` / `MAIL_PARQUE` | remitente y destinatario |
+| `DATOS_PAGO` | texto con instrucciones de transferencia |
+
+Railway Volume: montar en `/app/data` para que los datos persistan entre redeploys.
 
 ## Cambios respecto del sitio publicado
 
