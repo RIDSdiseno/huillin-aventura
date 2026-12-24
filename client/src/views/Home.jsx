@@ -118,10 +118,6 @@ export default function Home() {
             <strong>5<small>min</small></strong>
             <span>del aeropuerto El Tepual · 24 km de Puerto Montt</span>
           </div>
-          <div className="stat">
-            <strong>{'<500'}</strong>
-            <span>huillines quedan en Chile. Protegerlos es parte de nuestra misión</span>
-          </div>
         </Reveal>
       </section>
 
@@ -147,15 +143,7 @@ export default function Home() {
             {ACTIVITIES.map((a) => (
               <Link to="/reservar" className="xp" key={a.title}>
                 <img src={a.img} alt="" loading="lazy" />
-                <span className="chip-glass">
-                  {a.chip[0]}
-                  {a.chip[1] != null && (
-                    <>
-                      {' '}
-                      <b>{clp(a.chip[1])}</b>
-                    </>
-                  )}
-                </span>
+                <span className="chip-glass">{a.chip}</span>
                 <div className="xp-in">
                   <strong>{a.title}</strong>
                   <p>{a.text}</p>
@@ -252,7 +240,7 @@ export default function Home() {
               <img src="/img/staff.webp" alt="Equipo de Huillín Aventura guiando a un grupo" loading="lazy" />
               <div className="nos-badge">
                 <img src="/img/huillin.webp" alt="Ilustración de un huillín" width="80" />
-                <span>Quedan menos de 500 huillines en Chile. Protegerlos es parte de nuestra misión.</span>
+                <span>Proteger al huillín es parte de nuestra misión.</span>
               </div>
             </div>
           </Reveal>

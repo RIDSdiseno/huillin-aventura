@@ -22,15 +22,15 @@ export const HERO_SLIDES = [
 // Cinta animada bajo la portada
 export const MARQUEE = ['Trekking', 'Kayak', 'Stand up paddle', 'Tinaja caliente', 'Cabalgata', 'Tirolesa', 'Boulder', 'Picnic', 'Río Maullín'];
 
-// Riel de actividades (chip: [texto, precio] o [texto])
+// Riel de actividades (chip: texto de la etiqueta; sin precios, van dentro de los packs)
 export const ACTIVITIES = [
-  { img: '/img/kayak-laguna.webp', title: 'Kayak en la laguna', text: 'Rema entre bosque nativo en aguas tranquilas.', chip: ['Kayak doble', 5000] },
-  { img: '/img/sup.webp', title: 'Stand up paddle', text: 'Equilibrio y risas para todas las edades.', chip: ['Por tabla', 4000] },
-  { img: '/img/hero-puente.webp', title: 'Sendero del Huillín', text: '1,8 km junto al río, miradores y puente colgante.', chip: ['Incluido en la entrada'] },
-  { img: '/img/tinaja.webp', title: 'Tinaja caliente', text: 'Agua caliente a leña, frente al río. Hasta 6 personas.', chip: ['Full day', 60000] },
-  { img: '/img/cabalgata.webp', title: 'Paseo a caballo', text: 'Paseo guiado para niñas y niños.', chip: ['Incluido en la entrada'] },
-  { img: '/img/boulder.webp', title: 'Boulder y tirolesa', text: 'Zona de juegos con slackline y muro de escalada.', chip: ['Incluido en la entrada'] },
-  { img: '/img/rio.webp', title: 'Chapuzón en el río', text: 'Zona de baño segura a orillas del Maullín.', chip: ['Incluido en la entrada'] }
+  { img: '/img/kayak-laguna.webp', title: 'Kayak en la laguna', text: 'Rema entre bosque nativo en aguas tranquilas.', chip: 'Incluido en packs' },
+  { img: '/img/sup.webp', title: 'Stand up paddle', text: 'Equilibrio y risas para todas las edades.', chip: 'Incluido en packs' },
+  { img: '/img/hero-puente.webp', title: 'Sendero del Huillín', text: '1,8 km junto al río, miradores y puente colgante.', chip: 'Incluido en la entrada' },
+  { img: '/img/tinaja.webp', title: 'Tinaja caliente', text: 'Agua caliente a leña, frente al río. Hasta 6 personas.', chip: 'Incluida en packs Wellness' },
+  { img: '/img/cabalgata.webp', title: 'Paseo a caballo', text: 'Paseo guiado para niñas y niños.', chip: 'Incluido en la entrada' },
+  { img: '/img/boulder.webp', title: 'Boulder y tirolesa', text: 'Zona de juegos con slackline y muro de escalada.', chip: 'Incluido en la entrada' },
+  { img: '/img/rio.webp', title: 'Chapuzón en el río', text: 'Zona de baño segura a orillas del Maullín.', chip: 'Incluido en la entrada' }
 ];
 
 // "Tu entrada incluye"
