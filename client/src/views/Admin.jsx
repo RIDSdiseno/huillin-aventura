@@ -27,6 +27,7 @@ export default function Admin() {
   const [meta, setMeta] = useState({});
 
   const load = useCallback(async () => {
+    setError('');
     try {
       setData(await api('/admin/summary'));
       setMeta(await api('/admin/me'));
@@ -67,7 +68,18 @@ export default function Admin() {
   if (auth === null) {
     return (
       <section className="wrap section">
-        <p>Cargando…</p>
+        {error ? (
+          <>
+            <p className="error" role="alert">
+              No pudimos conectar con el servidor. {error}
+            </p>
+            <button type="button" className="btn btn-dark" onClick={load}>
+              Reintentar
+            </button>
+          </>
+        ) : (
+          <p>Cargando…</p>
+        )}
       </section>
     );
   }

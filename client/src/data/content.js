@@ -101,29 +101,52 @@ export const PROGRAMAS = [
   { id: 'evento', title: 'Arriendo y celebraciones', img: '/img/matrimonio.webp', text: 'Eventos corporativos, cumpleaños, matrimonios o días de campo usando las instalaciones del parque.' }
 ];
 
-// Galería (carrusel + lightbox)
+// Galería (carrusel, grilla y lightbox). Cada archivo necesita su miniatura (640 px) con el
+// mismo nombre en /img/galeria/mini/. En los videos, `src` es la portada.
 export const GALERIA = [
   { src: '/img/galeria/laguna-kayak-sup.webp', alt: 'Kayak y stand up paddle en la laguna, rodeada de eucaliptos y pinos' },
+  { src: '/img/galeria/tinaja-rio.webp', alt: 'Tinaja de madera techada junto al río' },
   { src: '/img/galeria/columpio-rio.webp', alt: 'Columpio bajo el árbol a orillas del río Maullín, con rayos de sol' },
+  { src: '/img/galeria/puente-grupo.webp', alt: 'Grupo de visitantes en el puente colgante entre el bosque' },
   { src: '/img/galeria/fogata.webp', alt: 'Grupo alrededor de una fogata de noche en el parque' },
+  { src: '/img/galeria/kayaks-laguna.webp', alt: 'Kayaks y tablas recorriendo la laguna' },
   { src: '/img/galeria/sup-reflejo.webp', alt: 'Stand up paddle con el cielo reflejado en la laguna' },
+  { src: '/img/galeria/rio-fauna.webp', video: '/img/galeria/rio-fauna.mp4', alt: 'Video: fauna silvestre nadando junto a la orilla del río' },
   { src: '/img/galeria/cafeteria-rio.webp', alt: 'Cafetería de madera con ventanales hacia el río' },
+  { src: '/img/galeria/caballo-trenzas.webp', alt: 'Caballo con crines trenzadas, listo para la cabalgata' },
   { src: '/img/galeria/mirador-huillin.webp', alt: 'Mirador de madera con un huillín tallado frente al río' },
+  { src: '/img/galeria/fiesta-baile.webp', alt: 'Público en el prado durante una presentación de baile' },
   { src: '/img/galeria/familia-kayak.webp', alt: 'Familia con chalecos salvavidas lista para el kayak' },
+  { src: '/img/galeria/paseo-balsa.webp', alt: 'Grupo con chalecos salvavidas en un paseo en balsa por el río' },
   { src: '/img/galeria/columpio-amigas.webp', alt: 'Dos amigas abrazadas en el columpio frente al río' },
+  { src: '/img/galeria/cafeteria-ventanal.webp', alt: 'Interior de la cafetería con vista al río' },
   { src: '/img/galeria/ronda-rio.webp', alt: 'Niñas y niños en ronda sobre el pasto junto al río' },
+  { src: '/img/galeria/grupo-bosque.webp', alt: 'Grupo de visitantes en el sendero del bosque' },
   { src: '/img/galeria/kayak-helechos.webp', alt: 'Kayaks rojos en la laguna vistos entre helechos' },
+  { src: '/img/galeria/dia-parque.webp', video: '/img/galeria/dia-parque.mp4', alt: 'Video: un día en el parque con asado, juegos y celebración' },
   { src: '/img/galeria/ajedrez.webp', alt: 'Partida de ajedrez junto a la ventana de la cafetería' },
+  { src: '/img/galeria/puente-arrayanes.webp', alt: 'Puente colgante de madera entre arrayanes' },
   { src: '/img/galeria/picnic-familias.webp', alt: 'Familias de picnic en el prado con juegos al fondo' },
+  { src: '/img/galeria/mesas-picnic.webp', alt: 'Familias en las mesas de picnic bajo los árboles' },
   { src: '/img/galeria/bosque-arrayan.webp', alt: 'Fotografiando de cerca el bosque de arrayanes del sendero' },
+  { src: '/img/galeria/tablas-sup.webp', alt: 'Tablas de stand up paddle y kayaks a la orilla del agua' },
   { src: '/img/galeria/picnic-rio.webp', alt: 'Picnic bajo un quitasol a orillas del río' },
+  { src: '/img/galeria/lectura-rio.webp', alt: 'Pareja leyendo sobre el pasto a la orilla del río' },
   { src: '/img/galeria/columpio-pino.webp', alt: 'Columpio colgado de un gran pino junto al agua' },
+  { src: '/img/galeria/letrero-entrada.webp', alt: 'Letrero de Parque Huillín Aventura en la entrada' },
   { src: '/img/galeria/galpon.webp', alt: 'Quincho y salón para eventos entre araucarias' },
+  { src: '/img/galeria/charla-mapa.webp', alt: 'Visitantes en la charla de bienvenida frente al mapa' },
   { src: '/img/galeria/sendero-grupo.webp', alt: 'Grupo recorriendo el sendero del Huillín entre el bosque' },
+  { src: '/img/galeria/atardecer-carpa.webp', alt: 'Atardecer sobre la carpa de eventos' },
   { src: '/img/galeria/picnic-toldo.webp', alt: 'Mesa de picnic bajo un toldo entre árboles' },
+  { src: '/img/galeria/puente-caminata.webp', alt: 'Cruzando el puente colgante sobre el bosque' },
   { src: '/img/galeria/juegos-arbol.webp', alt: 'Zona de juegos con columpio de cuerda y casa en el árbol' },
+  { src: '/img/galeria/caballo-prado.webp', alt: 'Caballo a la sombra de un árbol en el prado' },
   { src: '/img/galeria/mapa-reserva.webp', alt: 'Charla junto al mapa de la Reserva Saltos del Maullín' },
-  { src: '/img/galeria/araucaria.webp', alt: 'Araucaria y bosque junto a la carpa para eventos' }
+  { src: '/img/galeria/siesta-arbol.webp', alt: 'Descanso bajo un árbol después del picnic' },
+  { src: '/img/galeria/araucaria.webp', alt: 'Araucaria y bosque junto a la carpa para eventos' },
+  { src: '/img/galeria/cafeteria-flores.webp', alt: 'Flores frescas en una mesa de la cafetería' },
+  { src: '/img/galeria/grupo-sendero.webp', alt: 'Grupo reunido en un claro del bosque' }
 ];
 
 // Fotos de respaldo para la grilla de Instagram (si no hay token conectado)

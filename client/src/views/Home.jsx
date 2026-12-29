@@ -375,7 +375,7 @@ export default function Home() {
             </h2>
           </div>
           <p className="lead" style={{ maxWidth: 420 }}>
-            Fotos reales de familias, colegios y grupos en el río, la laguna y el bosque. Toca una para verla en grande.
+            Fotos y videos reales de familias, colegios y grupos en el río, la laguna y el bosque. Toca cualquiera para verla en grande.
           </p>
         </Reveal>
         <Gallery />
