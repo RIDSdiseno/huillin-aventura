@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import { parse, statusSchema, redeemSchema, passwordSchema } from '../lib/validate.js';
 import { httpError } from '../lib/util.js';
-import { calendarCreate, calendarUpdate } from '../lib/calendar.js';
+import { calendarCreate, calendarUpdate, calendarDelete } from '../lib/calendar.js';
 
 const RES_STATUS = ['pendiente', 'confirmada', 'asistio', 'cancelada'];
 const GIFT_STATUS = ['pendiente_pago', 'activa', 'anulada'];
@@ -51,7 +51,9 @@ export function adminRoutes({ store, auth, instagram, loginLimiter }) {
     store.save();
     store.audit('reserva_estado', `${x.code} → ${status}`);
     // Crear evento en Google Calendar al confirmar; actualizar si ya existe
-    if (status === 'confirmada' && prevStatus !== 'confirmada' && !x.calEventId) {
+    if (status === 'cancelada') {
+      calendarDelete(x).then(() => store.save());
+    } else if (status === 'confirmada' && prevStatus !== 'confirmada' && !x.calEventId) {
       calendarCreate(x).then((id) => { if (id) { x.calEventId = id; store.save(); } });
     } else if (x.calEventId) {
       calendarUpdate(x);

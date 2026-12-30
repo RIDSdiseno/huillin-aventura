@@ -80,3 +80,14 @@ export async function calendarUpdate(rec) {
     console.error('[calendar] error al actualizar evento:', e.message);
   }
 }
+
+export async function calendarDelete(rec) {
+  const cal = getClient();
+  if (!cal || !rec.calEventId) return;
+  try {
+    await cal.events.delete({ calendarId: CALENDAR_ID, eventId: rec.calEventId });
+    rec.calEventId = null;
+  } catch (e) {
+    console.error('[calendar] error al eliminar evento:', e.message);
+  }
+}
