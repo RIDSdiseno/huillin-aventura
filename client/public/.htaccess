@@ -10,9 +10,9 @@ RewriteEngine On
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-kjwFgLUj2/woNWu7bLX6+mi35Aut+OO+ZklcolqeteI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
 
-# Proxy /api/* → Railway backend
+# Proxy /api/* → Railway backend vía PHP (mod_proxy no disponible en cPanel compartido)
 RewriteCond %{REQUEST_URI} ^/api/
-RewriteRule ^api/(.*)$ https://aventura-huillin.up.railway.app/api/$1 [P,L,QSA]
+RewriteRule ^api/ /proxy.php [L,QSA]
 
 # SPA: todas las rutas que no sean archivos reales → index.html
 RewriteCond %{REQUEST_FILENAME} !-f
