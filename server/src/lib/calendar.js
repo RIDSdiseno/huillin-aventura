@@ -84,10 +84,13 @@ export async function calendarUpdate(rec) {
 export async function calendarDelete(rec) {
   const cal = getClient();
   if (!cal || !rec.calEventId) return;
+  const eventId = rec.calEventId;
+  rec.calEventId = null; // limpiar siempre, aunque el delete falle
   try {
-    await cal.events.delete({ calendarId: CALENDAR_ID, eventId: rec.calEventId });
-    rec.calEventId = null;
+    await cal.events.delete({ calendarId: CALENDAR_ID, eventId });
   } catch (e) {
-    console.error('[calendar] error al eliminar evento:', e.message);
+    if (e?.status !== 404 && e?.code !== 404) {
+      console.error('[calendar] error al eliminar evento:', e.message);
+    }
   }
 }
